@@ -114,8 +114,8 @@ export function stepVehicle(v,stage,input,dt){
       // Prevent the collider from tunnelling into the ground after a hard landing.
       if(penetration>0){
         const correction=Math.min(penetration,Math.max(0,v.travel-wheel.compression)+2);
-        v.y-=ny*correction*.12;
-        v.x-=nx*correction*.12;
+        v.y+=ny*correction*.12;
+        v.x+=nx*correction*.12;
       }
     }else{
       wheel.compression=lerp(wheel.compression,0,clamp(dt*8,0,1));
