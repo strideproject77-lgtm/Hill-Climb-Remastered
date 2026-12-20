@@ -142,7 +142,11 @@ export function stepVehicle(v,stage,input,dt){
     v.boost=Math.max(0,v.boost-34*dt);
   }else v.boost=Math.min(v.boostMax,v.boost+6*dt);
   if(gas)v.fuel=Math.max(0,v.fuel-3.2*dt);
-  if(braking){ax-=ca*clamp(forward,0,120)*1.8;ay-=sa*clamp(forward,0,120)*1.8;}
+  if(braking){
+    const brakeDecel=clamp(Math.abs(forward)*2.4,0,620);
+    ax-=ca*Math.sign(forward)*brakeDecel;
+    ay-=sa*Math.sign(forward)*brakeDecel;
+  }
 
   v.vx+=ax*dt;v.vy+=ay*dt;
   const maxVelocity=v.maxSpeed*1.35;
