@@ -111,7 +111,7 @@ export function stepVehicle(v,stage,input,dt){
       const wheelTorqueLimit=(v.grip*normalForce*radius)+motorForce*.08/driveCount*radius;
       motorTorque=clamp(motorTorque,-wheelTorqueLimit,wheelTorqueLimit);
       wheel.spin+=(motorTorque-tyreForce*radius)/wheelInertia*dt;
-      const fx=normalForce*nx-tyreForce*tx;
+      const fx=normalForce*nx+tyreForce*tx;
       const fy=normalForce*ny-tyreForce*ty;
       ax+=fx/v.mass;ay+=fy/v.mass;
       torque+=wheelArm.x*fy-wheelArm.y*fx;
