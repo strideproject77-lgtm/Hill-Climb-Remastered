@@ -25,7 +25,7 @@ const upgradeOf=id=>saveData.upgrades[id]||(saveData.upgrades[id]={engine:0,susp
 const stage=()=>STAGES.find(s=>s.id===saveData.stage)||STAGES[0];
 const car=()=>CARS.find(c=>c.id===saveData.car)||CARS[0];
 const price=(c,l)=>Math.round(150*Math.pow(l+1,1.62)*(1+c.price/6000)/10)*10;
-let activeScreen="home",garageIndex=0,mode="menu",vehicle=null,runCoins=0,coinsTaken=new Set(),fuelCans=new Set(),particles=[],camera={x:0,y:0,z:1},gravityTarget=1,gravityClock=0,gameTime=0,lastFrame=0,accumulator=0;
+let activeScreen="home",garageIndex=0,mode="menu",vehicle=null,runCoins=0,coinsTaken=new Set(),fuelCans=new Set(),particles=[],camera={x:0,y:0,z:1},gravityTarget=1,gravityCurrent=1,gravityClock=0,gameTime=0,lastFrame=0,accumulator=0;
 const input={gas:false,brake:false,boost:false},keys=new Set();
 let audio=null;
 function resize(){const d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(d,0,0,d,0,0);draw();}
@@ -65,7 +65,7 @@ function renderVehicle(g,spec,x,y,scale,rotation=0,wheelAngles=[0,0]){
 }
 function drawPreview(){if(!pctx||activeScreen!=="garage")return;const c=CARS[garageIndex];pctx.clearRect(0,0,preview.width,preview.height);const grad=pctx.createLinearGradient(0,0,0,300);grad.addColorStop(0,"#263c54");grad.addColorStop(1,"#101a29");pctx.fillStyle=grad;pctx.fillRect(0,0,900,300);pctx.fillStyle="#101722";pctx.fillRect(0,250,900,50);pctx.save();pctx.translate(450,225);renderVehicle(pctx,c,0,-(10+c.radius*.5+c.travel*.6+c.radius-3),2.1,0,[gameTime*3,gameTime*3]);pctx.restore();if(!saveData.owned.includes(c.id)){pctx.fillStyle="#05080dbb";pctx.fillRect(0,0,900,300);pctx.fillStyle="#fff";pctx.font="800 45px Inter";pctx.textAlign="center";pctx.fillText("LOCKED · "+c.price+" COINS",450,164);}}
 function resetRun(){
- const c=car(),u=upgradeOf(c.id);vehicle=createVehicle(c,stage(),u);runCoins=0;coinsTaken=new Set();fuelCans=new Set();particles=[];camera={x:-100,y:vehicle.y-350,z:1};gravityTarget=stage().gravity;gravityClock=5;accumulator=0;mode="play";hideScreens();setPlayUI(true);ensureAudio();toast("GO!");updateHud();
+ const c=car(),u=upgradeOf(c.id);vehicle=createVehicle(c,stage(),u);runCoins=0;coinsTaken=new Set();fuelCans=new Set();particles=[];camera={x:-100,y:vehicle.y-350,z:1};gravityTarget=stage().gravity;gravityCurrent=stage().gravity;gravityClock=5;accumulator=0;mode="play";hideScreens();setPlayUI(true);ensureAudio();toast("GO!");updateHud();
 }
 function pause(){if(mode!=="play")return;mode="pause";setPlayUI(false);showScreen("pauseScreen");}
 function finish(reason){
@@ -79,9 +79,8 @@ function update(dt){
  gameTime+=dt;if(mode!=="play"&&mode!=="menu")return;
  if(mode==="menu"){camera.x=lerp(camera.x,0,dt*.2);return;}
  if(stage().chaos){gravityClock-=dt;if(gravityClock<=0){gravityClock=5+Math.random()*4;gravityTarget=[.35,.65,1,1.5,2.1][Math.floor(Math.random()*5)];toast("GRAVITY ×"+gravityTarget);}}
- const st=stage();if(st.chaos)st.gravity=lerp(st.gravity,gravityTarget,Math.min(1,dt*2));
+ const baseStage=stage();if(baseStage.chaos)gravityCurrent=lerp(gravityCurrent,gravityTarget,Math.min(1,dt*2));const st={...baseStage,gravity:baseStage.chaos?gravityCurrent:baseStage.gravity};
  const controls=currentInput();const steps=4,sub=dt/steps;for(let i=0;i<steps;i++)stepVehicle(vehicle,st,controls,sub);
- if(st.chaos)st.gravity=lerp(st.gravity,gravityTarget,Math.min(1,dt*2));
  vehicle.distance=Math.max(vehicle.distance,vehicle.x/10);
  const coinStart=Math.max(0,Math.floor((vehicle.x-450)/220)-1),coinEnd=Math.floor((vehicle.x+900)/220);
  for(let i=coinStart;i<=coinEnd;i++){const x=450+i*220,y=terrainHeight(x,st)-54-(i%3)*20;if(!coinsTaken.has(i)&&Math.hypot(vehicle.x-x,vehicle.y-y)<44){coinsTaken.add(i);runCoins++;vehicle.runCoins++;burst(x,y,"#ffd34d");beep(850+runCoins%4*80);}}
