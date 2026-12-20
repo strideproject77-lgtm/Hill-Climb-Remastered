@@ -32,7 +32,8 @@ export function stepVehicle(v,stage,input,dt){
   const forward=v.vx*ca+v.vy*sa,reverse=input.brake&&forward<28;
   let grounded=false;
   for(const wheel of v.wheels){
-    const lx=wheel.offset,ex=lx*ca-9*sa,ey=lx*sa+9*ca,px=v.x+ex,py=v.y+ey;
+    const anchor=10+r*.5+v.travel*.6;
+    const lx=wheel.offset,ex=lx*ca-anchor*sa,ey=lx*sa+anchor*ca,px=v.x+ex,py=v.y+ey;
     const slope=slopeAt(px,stage),n=Math.hypot(slope,1),nx=slope/n,ny=-1/n,tx=1/n,ty=slope/n;
     const penetration=py+r-terrainHeight(px,stage);
     let driveTorque=0;
@@ -46,7 +47,7 @@ export function stepVehicle(v,stage,input,dt){
       grounded=true;wheel.contact=true;
       const compression=clamp(penetration/Math.max(ca,.5),0,v.travel);
       wheel.compression=lerp(wheel.compression,compression,.65);
-      const armY=9-wheel.compression,ox=lx*ca-armY*sa,oy=lx*sa+armY*ca;
+      const armY=anchor-wheel.compression,ox=lx*ca-armY*sa,oy=lx*sa+armY*ca;
       const pointVX=v.vx-v.angular*oy,pointVY=v.vy+v.angular*ox;
       const normalVelocity=pointVX*nx+pointVY*ny,tangentVelocity=pointVX*tx+pointVY*ty;
       let normalForce=v.spring*v.mass*wheel.compression-v.damping*v.mass*normalVelocity;
