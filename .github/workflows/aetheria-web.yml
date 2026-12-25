@@ -2,7 +2,7 @@ name: Aetheria Web
 on:
   push:
     branches: [aetheria-realms-unbound]
-    paths: ['aetheria/**']
+    paths: ['aetheria/**', '.github/workflows/aetheria-web.yml']
   workflow_dispatch:
 permissions:
   contents: read

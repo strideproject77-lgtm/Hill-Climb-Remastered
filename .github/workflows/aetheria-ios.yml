@@ -2,7 +2,7 @@ name: Aetheria iOS Compile
 on:
   push:
     branches: [aetheria-realms-unbound]
-    paths: ['aetheria/**']
+    paths: ['aetheria/**', '.github/workflows/aetheria-ios.yml']
   workflow_dispatch:
 jobs:
   ios-device-compile:

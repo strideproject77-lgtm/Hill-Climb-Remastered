@@ -2,7 +2,7 @@ name: Aetheria Android
 on:
   push:
     branches: [aetheria-realms-unbound]
-    paths: ['aetheria/**']
+    paths: ['aetheria/**', '.github/workflows/aetheria-android.yml']
   workflow_dispatch:
 jobs:
   android:
