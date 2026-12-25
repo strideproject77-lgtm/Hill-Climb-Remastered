@@ -18,6 +18,16 @@ export const WORLD = Object.freeze({
   ]
 });
 
+// Enemies, quest and boss for each island.
+export const REGIONS = {
+  azure:     { foe:'Reef Bandit',   boss:'Captain Brine',  color:'#3f6fb5' },
+  verdant:   { foe:'Thorn Ronin',   boss:'Elder Kagero',   color:'#3c8d40' },
+  ashen:     { foe:'Cinder Oni',    boss:'Magma Shogun',   color:'#c1440e' },
+  frost:     { foe:'Frost Wraith',  boss:'Yuki Empress',   color:'#5fa8d3' },
+  celestial: { foe:'Star Acolyte',  boss:'Astral Monk',    color:'#7b4fc9' },
+  drowned:   { foe:'Abyss Knight',  boss:'Drowned King',   color:'#1f6f78' }
+};
+
 export function islandAt(x,y) {
   for (const island of WORLD.islands) {
     const dx=(x-island.x)/island.rx, dy=(y-island.y)/island.ry;

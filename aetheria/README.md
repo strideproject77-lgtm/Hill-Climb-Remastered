@@ -2,16 +2,17 @@
 
 Aetheria is a new, independent anime-fantasy open-world action RPG project. It is inspired by the broad idea of exploring a large archipelago and mastering supernatural abilities, but uses original world regions, names, power identities, art direction and implementation.
 
-## Current playable foundation
+## What is playable now
 
-- A large 12,000 × 9,000 world space with six separated island regions.
-- Smooth camera-follow exploration, keyboard controls and a mobile virtual joystick.
-- Four original elemental ability types with distinct costs, ranges, cooldowns and damage.
-- Targeted projectile combat against roaming world guardians.
-- Region discovery, level progression, vitality and regenerating essence HUD.
-- Responsive browser interface with mobile safe-area handling.
+- Three anime-style fighters (Kaito, Riku, Yuna) with their own stats and weapons.
+- Five Soul Cores (Ember, Frost, Volt, Gravity, Dragon), three skills each.
+- Melee combo, dash, levels, stat points, coins and a Core dealer.
+- Six islands with enemies, a boss each and repeatable quests.
+- Boat travel, minimap, world map fast travel and local save.
 
-This is the first playable foundation, not a claim that the complete online RPG is finished. Multiplayer, persistence, quests, inventory, full enemy AI, art assets, audio and the expanded world remain planned implementation work.
+Controls: WASD move, J/Space attack, Shift dash, 1-3 skills, E talk, M map. Touch controls are on screen.
+
+Single player only for now. Online multiplayer and audio are not built yet.
 
 ## Run on the web
 
