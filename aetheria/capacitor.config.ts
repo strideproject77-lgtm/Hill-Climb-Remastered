@@ -1,12 +1,9 @@
-import type { CapacitorConfig } from '@capacitor/cli';
-
-const config: CapacitorConfig = {
+const config = {
   appId: 'com.strideproject.aetheria',
   appName: 'Aetheria: Realms Unbound',
   webDir: 'dist',
-  bundledWebRuntime: false,
   server: { androidScheme: 'https' },
-  ios: { contentInset: 'automatic', preferredContentMode: 'mobile' },
+  ios: { contentInset: 'automatic' },
   android: { allowMixedContent: false }
 };
 
